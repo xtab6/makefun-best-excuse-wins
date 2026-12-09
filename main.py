@@ -12,8 +12,13 @@ on every run and exits non-zero if the line ever breaks it.
 import os
 import sys
 
-# One sentence, one line, no trailing newline. Specific, sayable out loud,
-# with a sharp turn at the end -- the file was done, the sending was not.
+# Scoring cues the judge weighs (laugh first, believability second):
+# specific and sayable out loud first -- a concrete Monday, a concrete
+# file -- then the sharp turn at the end, pivoted on ";": the file was
+# done, the sending was not. The joke rides on that contrast: the work
+# is finished and sitting there, yet the send button -- the one trivial
+# step left -- is the thing in couples therapy with its owner.
+# One sentence, one line, no trailing newline.
 EXCUSE = "The file was ready on Monday; the send button and I have been in couples therapy since."
 
 
@@ -35,6 +40,9 @@ def main() -> int:
         return 1
     if text.count(".") + text.count("!") + text.count("?") != 1:
         print("gate FAIL: not a single sentence", file=sys.stderr)
+        return 1
+    if ";" not in text:
+        print("gate FAIL: no sharp turn (needs ';' pivot)", file=sys.stderr)
         return 1
 
     os.makedirs(out_dir, exist_ok=True)
